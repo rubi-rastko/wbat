@@ -12,4 +12,5 @@ set(SMTG_ENABLE_VSTGUI_SUPPORT OFF CACHE BOOL "" FORCE)
 add_subdirectory(external/vst3sdk)
 smtg_enable_vst3_sdk()
 
+add_subdirectory(engine)
 add_subdirectory(plugins/vst3)

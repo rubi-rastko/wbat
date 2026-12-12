@@ -2,6 +2,7 @@
 #include "cids.h"
 
 #include <cstring>
+#include <algorithm>
 
 using namespace Steinberg;
 using namespace Steinberg::Vst;
@@ -47,13 +48,13 @@ namespace PassThrough
 			? input.numChannels
 			: output.numChannels;
 
-		for (int32 ch = 0; ch < channels; ++ch) {
-			float* src = input.channelBuffers32[ch];
-			float* dst = output.channelBuffers32[ch];
 
-			if (src && dst && src != dst)
-				std::memcpy(dst, src, data.numSamples * sizeof(float));
-		}
+		engine.process(
+				input.channelBuffers32,
+				output.channelBuffers32,
+				channels,
+				static_cast<std::size_t>(data.numSamples)
+			      );
 
 		for (int32 ch = channels; ch < output.numChannels; ++ch) {
 			float* dst = output.channelBuffers32[ch];

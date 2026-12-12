@@ -1,6 +1,7 @@
 #pragma once
 
 #include "public.sdk/source/vst/vstaudioeffect.h"
+#include "wbat/engine.h"
 
 namespace PassThrough {
 	class Processor : public Steinberg::Vst::AudioEffect
@@ -18,5 +19,8 @@ namespace PassThrough {
 			Steinberg::tresult PLUGIN_API setActive(
 					Steinberg::TBool state
 					) SMTG_OVERRIDE;
+
+		private:
+			wbat::Engine engine;
 	};
 }

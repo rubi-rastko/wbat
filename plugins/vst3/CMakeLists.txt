@@ -25,6 +25,7 @@ target_compile_features(${target} PUBLIC cxx_std_17)
 target_link_libraries(${target}
 	PRIVATE
 	sdk
+	wbat_engine
 )
 
 smtg_target_configure_version_file(${target})
